@@ -263,8 +263,14 @@ void initialize_gl4es() {
         break;
     default:
         // automatic GL version selection
-        globals4es.gl = (globals4es.es == 1) ? 15 : 31;
+        globals4es.gl = (globals4es.es == 1) ? 15 : 33;
         break;
+    }
+
+    if (globals4es.es != 1 && globals4es.gl >= 30 && globals4es.gl < 33 &&
+        ReturnEnvVarInt("LIBGL_NO_GL_CLAMP") != 1) {
+        SHUT_LOGD("LIBGL_GL=%d is too low for modern Minecraft, raising to 33", globals4es.gl);
+        globals4es.gl = 33;
     }
 
     SHUT_LOGD("Using GLES %s backend", (globals4es.es == 1) ? "1.1" : ((globals4es.es > 2) ? "3.x" : "2.0"));

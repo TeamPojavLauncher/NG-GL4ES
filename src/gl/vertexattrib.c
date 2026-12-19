@@ -463,6 +463,26 @@ VISIBLE void glVertexAttribI3iv(GLuint index, const GLint* v) {
     glstate->vavalue[index][2] = (GLfloat)v[2];
     noerrorShim();
 }
+#define VA_I4V_IMPL(NAME, TYPE)                                                                                    \
+    VISIBLE void NAME(GLuint index, const TYPE* v) {                                                               \
+        DBG(SHUT_LOGD(#NAME "(%d, %p)\n", index, v);)                                                              \
+        FLUSH_BEGINEND;                                                                                            \
+        if (index >= hardext.maxvattrib) {                                                                         \
+            errorShim(GL_INVALID_VALUE);                                                                           \
+            return;                                                                                                \
+        }                                                                                                          \
+        glstate->vavalue[index][0] = (GLfloat)v[0];                                                                \
+        glstate->vavalue[index][1] = (GLfloat)v[1];                                                                \
+        glstate->vavalue[index][2] = (GLfloat)v[2];                                                                \
+        glstate->vavalue[index][3] = (GLfloat)v[3];                                                                \
+        noerrorShim();                                                                                             \
+    }
+VA_I4V_IMPL(glVertexAttribI4bv, GLbyte)
+VA_I4V_IMPL(glVertexAttribI4sv, GLshort)
+VA_I4V_IMPL(glVertexAttribI4ubv, GLubyte)
+VA_I4V_IMPL(glVertexAttribI4usv, GLushort)
+#undef VA_I4V_IMPL
+
 VISIBLE void glVertexAttribI4iv(GLuint index, const GLint* v) {
     DBG(SHUT_LOGD("glVertexAttribI4iv(%d, %p)\n", index, v);)
         FLUSH_BEGINEND;

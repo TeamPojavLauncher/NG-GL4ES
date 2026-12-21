@@ -5,7 +5,7 @@ Krypton Wrapper
 > 
 > The latest version:
 > 
-> **Release 0.4.5**
+> **Release 0.4.6**
 >
 > See [Releases](https://github.com/BZLZHH/NG-GL4ES/releases)
 

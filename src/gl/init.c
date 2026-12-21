@@ -96,6 +96,24 @@ void initialize_ng_gl4es() {
 }
 char* NGGDirectory;
 
+// Options saved by the plugin app in config.json override the launcher's environment
+static void apply_config_env() {
+    static const char* const map[][2] = {
+        {"gl_version", "LIBGL_GL"},        {"no_error", "LIBGL_NOERROR"},
+        {"texture_shrink", "LIBGL_SHRINK"}, {"no_highp", "LIBGL_NOHIGHP"},
+        {"no_depthtex", "LIBGL_NODEPTHTEX"}, {"show_fps", "LIBGL_FPS"},
+        {"avoid_16bit", "LIBGL_AVOID16BITS"},
+    };
+    for (unsigned i = 0; i < sizeof(map) / sizeof(map[0]); ++i) {
+        int value = config_get_int((char*)map[i][0]);
+        if (value < 0) continue;
+        char text[16];
+        snprintf(text, sizeof(text), "%d", value);
+        setenv(map[i][1], text, 1);
+    }
+}
+
+
 #ifdef NO_INIT_CONSTRUCTOR
 EXPORT
 #else
@@ -120,6 +138,7 @@ void initialize_gl4es() {
     SHUT_LOGD("Initialising Krypton Wrapper")
 
     config_refresh();
+    apply_config_env();
 
     initialize_ng_gl4es();
 
